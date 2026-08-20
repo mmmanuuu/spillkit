@@ -16,7 +16,7 @@ Peer runtime: [OGL](https://github.com/oframe/ogl) (bundled as a dependency).
 
 | Piece | Required | Role |
 |-------|----------|------|
-| **Shader** | yes | Draws the visual field (`domainWarp`, or your own GLSL). |
+| **Shader** | yes | Draws the visual field (`domainWarp`, `ocean`, or your own GLSL). |
 | **Mask** | no | Clips to a shape from a DOM element's box + `border-radius`. |
 | **Effect** | no | Pre (UV warp) and/or post (color) passes; can use the mask edge. |
 
@@ -89,6 +89,20 @@ Animated domain-warped color field (fbm → warp → OKLab mix → grain).
 | `grain` | `0.02` | `uGrain` |
 | `saturation` | `1.5` | `uSaturation` |
 | `contrast` | `1.6` | `uContrast` |
+
+### Built-in shader — `shaders.ocean(options?)`
+
+Gooey liquid rim: a wavy free surface travels around the inner edge of the element. Viscosity rounds and merges crests; wave count sets how many swells ride the perimeter.
+
+| Option | Default | Uniform |
+|--------|---------|---------|
+| `color` | `#3d9ad9` | `uColor` |
+| `background` | `#ffffff` | `uBackground` |
+| `speed` | `0.5` | `uSpeed` |
+| `viscosity` | `0.4` | `uViscosity` |
+| `waves` | `5` | `uWaves` |
+| `seaLevel` | `0.18` | `uSeaLevel` |
+| `amplitude` | `0.65` | `uAmplitude` |
 
 ### Built-in mask — `masks.cssRoundedRect()`
 

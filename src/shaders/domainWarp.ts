@@ -182,7 +182,3 @@ export function domainWarp(options: DomainWarpOptions = {}): Shader {
     },
   };
 }
-
-export const shaders = {
-  domainWarp,
-};
